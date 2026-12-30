@@ -1,6 +1,5 @@
 # Anisov's Conjecture and the Complexity of Torus Bundles and Semi-Bundles
 
-**Jingxing NI** · The Chinese University of Hong Kong  
 Paper I of IV · v1.7 · 30 December 2026 · Research preprint
 
 This is the first of four papers in the series Triangulations of Torus Bundles and Semi-Bundles.
