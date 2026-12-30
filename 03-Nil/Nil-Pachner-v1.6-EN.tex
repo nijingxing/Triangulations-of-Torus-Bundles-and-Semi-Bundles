@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tikz,fancyhdr,fontspec}
+\usepackage{iftex}
+\definecolor{pine}{HTML}{00665F}
+\definecolor{ember}{HTML}{9A431D}
+\definecolor{ink}{HTML}{182D3B}
+\usepackage[unicode,colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Minimal Triangulations and Pachner Graphs of Nil Torus Bundles}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Nil torus bundles and Pachner graphs}
+\fancyhead[R]{\small\color{pine}\thepage}
+\fancyfoot[L]{\footnotesize\color{pine}Research manuscript \quad v1.6}
+\fancyfoot[R]{\footnotesize\color{ink}30 December 2026}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.4em}\linespread{1.045}
+\raggedbottom\allowdisplaybreaks[2]
+\clubpenalty=8000\widowpenalty=8000
+\setcounter{tocdepth}{1}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\theoremstyle{definition}
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newtheorem{ex}[lem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}\newcommand{\T}{\mathcal T}
+\newcommand{\wt}{\widetilde}\newcommand{\wh}{\widehat}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\sffamily Triangulations of Torus Bundles and Semi-Bundles \quad / \quad Paper III of IV}\par\smallskip
+{\small\color{pine}\sffamily RESEARCH MANUSCRIPT \quad / \quad v1.6 \quad / \quad 30 DECEMBER 2026}
+\par\medskip
+{\LARGE\bfseries\color{ink} Minimal Triangulations and Pachner Graphs\\[3pt]of Nil Torus Bundles\par}
+\end{center}
+\begin{quotation}
+\small\noindent\textbf{Abstract.} For a unit shear $L$ and $n\ge1$, the monodromies $L^n$ and $-L^n$ act identically on slopes. By Paper~I both torus bundles have minimum tetrahedron count $n+5$, yet their minimal triangulations differ. At trace $2$ the combinatorial isomorphism classes correspond to partitions of $n+2$ into three positive parts. At trace $-2$ there are two families of $\lfloor(n+1)^2/4\rfloor$ classes each. We determine their automorphism groups, the graphs of octahedron moves and the distances along one-vertex Pachner paths with at most one extra tetrahedron. Connecting all minima requires two extra tetrahedra at negative trace. At positive trace one suffices and is necessary for $n\ge3$, while smaller shears have a unique minimum. For negative trace we also determine unrestricted distances for a range of pairs both within and between the two families.
+\par\smallskip\noindent\textbf{Keywords.} Nil geometry, torus bundle, minimal triangulation, Pachner graph, Farey tree.
+\end{quotation}
+{\small\tableofcontents}
+\section{The two signs of a shear}
+This is the third paper in a series on triangulations of torus bundles and semi-bundles. Put
+\[
+ L=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ M_n^\pm=(T^2\times[0,1])/\big((p,1)\sim(\pm L^n p,0)\big),\qquad n\ge1 .
+\]
+These are the integral parabolic cases of infinite order in $\SL(2,\Z)$. Indeed the primitive eigenvector extends to a basis, in which the sign of the shear can be changed. The two signs act identically on slopes. Paper~I \cite[Theorem A]{I} gives the same least tetrahedron count $n+5$ for both. Their minimisers have different combinatorics.
+We work with affine face pairings of abstract tetrahedra giving a closed manifold, with no edge identified to itself in reverse. Isomorphisms are combinatorial, with no marking or orientation prescribed. Every minimum here has one vertex and $n+6$ edges. The \emph{edge height} is the evaluation of a primitive integral cohomology class on an oriented edge loop. A height-one triangulation has all absolute heights at most one. Strong essentiality means that all edges give nontrivial based loops, distinct up to inversion \cite[\S8.1]{HRST}.
+\begin{main}\label{th:positive}
+The minima of $M_n^+$ correspond bijectively to unordered triples of positive integers $a+b+c=n+2$. Each has precisely three height-one classes up to sign. Its automorphism group is $C_2\times\operatorname{Stab}_{S_3}(a,b,c)$. The number of minima is $\lfloor((n+2)^2+3)/12\rfloor$.
+\end{main}
+\begin{main}\label{th:negative}
+For $M_n^-$ there are two families $A,B$, of maximum absolute height one and two respectively for the unique primitive class up to sign. Each has $\lfloor(n+1)^2/4\rfloor$ members parametrised by
+\[
+ i,j,h\ge0,\qquad i\le j,\qquad i+j+h=n-1 .
+\]
+In either family the automorphism group is $C_2$ for $i<j$ and $C_2\times C_2$ for $i=j$. All minima in both theorems are strongly essential.
+\end{main}
+Write $d_{\mathrm{oct}}$ for distance in the graph of octahedron moves between minima. Such a move replaces a degree-four edge in four distinct tetrahedra by either of the other diagonals relative to the abstract boundary. The \emph{excess} of a Pachner path between minima is the largest number of tetrahedra along the path minus $n+5$. For an integer $b\ge0$ let $d_b$ count individual $2$--$3$ and $3$--$2$ moves on a shortest one-vertex path with at most $n+5+b$ tetrahedra. Write $d_\infty$ for the distance without this ceiling. In each metric disconnected pairs have infinite distance. Thus one step for $d_{\mathrm{oct}}$ costs two Pachner moves in the following theorem.
+\begin{main}\label{th:graph}
+Within each row of the following table $d_1=2d_{\mathrm{oct}}$. Coordinates are sorted within the unordered parts. A transfer moves one unit, subject to the parameter bounds and followed by sorting. Edges join distinct classes.
+\[
+\begin{array}{ccc}
+\toprule
+ &\text{allowed transfers}&d_{\mathrm{oct}}\\
+\midrule
+ M_n^+ & a\leftrightarrow b,\ a\leftrightarrow c,\ b\leftrightarrow c
+ &\tfrac12\lVert (a,b,c)-(a',b',c')\rVert_1\\
+ A & i\leftrightarrow j,\ i\leftrightarrow h,\ j\leftrightarrow h
+ &\tfrac12\lVert (i,j,h)-(i',j',h')\rVert_1\\
+ B & i\leftrightarrow h,\ j\leftrightarrow h & |i-i'|+|j-j'|\\
+\bottomrule
+\end{array}
+\]
+In the first two rows $d_\infty=d_1$. No path at excess at most one joins $A$ to $B$. For $h=0$, corresponding members of $A,B$ satisfy $d_\infty=d_2=4$. Thus excess two is necessary and sufficient to connect all minima of $M_n^-$.
+\end{main}
+For example, at $n=3$ in Figure~\ref{fig:moves}, the pair $A(0,2,0),A(1,1,0)$ has $d_{\mathrm{oct}}=1$ and $d_1=2$. For the corresponding pair in $B$ we have $d_{\mathrm{oct}}=2$ and $d_1=4$ because transfers must go through $h$. At this same shear the positive bundle needs excess one for connectivity, whereas the negative bundle needs two. Section~\ref{sec:moves} distinguishes this connectivity threshold from the unrestricted distance of an individual pair.
+\par How much can a path save by using more tetrahedra? For two members of $B$, compare the integer intervals $[i,n-j]$ and $[i',n-j']$ indexing the edges of height two. If at most one integer is missing between the intervals, then $d_\infty=d_1$. Proposition~\ref{pr:intervals} proves this using an oriented count of faces and also gives an exact distance across families when the intervals share at most two integers.
+\subsection{Context and method}
+The number of tetrahedra alone does not record how the minima are connected. Martelli and Petronio \cite[Prop.~4.14 and Table~5]{MP} compute the restricted complexity $c_1$ for determinant-one bundles and tabulate the Nil examples $(T,1)$ and $(K,1)$ at complexity six. Paper~I gives the unrestricted minimum. Here we recover every face pairing realising that number and determine the possible changes between them.
+\par The connectivity of a graph depends on which intermediate triangulations are allowed. For example, Segerman \cite{Seg} studies paths avoiding degree-one edges, with exceptions to connectivity. Our restriction is on the number of tetrahedra. A simplification path seeks a lower level, as in Burton \cite{Bu}. Our endpoints are prescribed triangulations on the same minimal level. We ask how far a path must rise and how short it can be under a given ceiling.
+\par Burton \cite[p.~6 and Thm.~4.5]{Bu} analyses a $2$--$3$ move followed by a $3$--$2$ move. The possibilities include cancellation, reversal of the order, and pillow, prism or octahedron flips. To determine which of these change the parameters of our minima, we track the actual edges that survive the two moves. We then construct paths realising the allowed changes.
+\par\smallskip\noindent\emph{Reconstruction.} The short-loop obstruction of Martelli and Petronio \cite[Thm.~3.8]{MP9} distinguishes corners on lifted faces. The analysis of bridges in a double cover by Jaco, Rubinstein and Tillmann \cite[Prop.~6 and proof of Prop.~2]{JRT} controls the local effect of crushing. We use Paper~I for the five-tetrahedron saving under its hypotheses and Paper~II, Lemma~2.1, for the labels and gluings retained at equality.
+\par The two signs already differ at the level of fibrations. At positive trace we can change the primitive class to control a prescribed edge. At negative trace the description by two twisted interval bundles appears when all height-zero edges project trivially to the Klein bottle group.
+\section{Covering estimates and height one}\label{sec:inputs}
+Use left deck transformations and identify the vertices of the universal cover with the fundamental group $G$. A directed edge from $g$ to $gf$ has label $f$. For an integral height $\alpha$ the vertex $g$ has value $\alpha(g)$. In a marked fibre lattice the monodromy used below acts by conjugation by a height-one element. With the gluing convention above this amounts to choosing the appropriate sign for height.
+\subsection{Inputs from the first two papers}
+Fix a fibration over the circle and its primitive integral height. By a cyclic base cover of degree $N$ we mean the pullback of the degree-$N$ covering of this specified circle. When we change the primitive class below, we first choose the corresponding fibration and then pull back along its base circle. The matrix of the pullback is $(\pm L^n)^N=(\pm1)^N L^{Nn}$ in shear coordinates, so its complexity is $Nn+5$ by Paper~I. In particular an even pullback of a negative shear has positive trace. This assertion is specific to base pullbacks. For instance the invariant lattice $\langle 2e_1,e_2\rangle$ for $L^2$ gives a cyclic double cover in the fibre direction with matrix $L$ in that basis, of complexity six rather than nine.
+These bundles are closed, orientable and irreducible with infinite fundamental group. The local inputs for their minima are one vertex, the cone prohibition and edge degrees at least three as in Paper~I \cite[\S4]{I}. We impose no nontriviality or distinctness assumption on edge loops. Both properties will follow from the reconstruction.
+\begin{enumerate}
+\item The uniform estimate of Paper~II \cite[\S3]{II} bounds by $20$ the total number of tetrahedra with height multiplicities $31,211,1111$ in a minimal triangulation. These are partitions of the four corners by equality of integral heights. The bound holds independently of the fibre class and of $N$.
+\item For an edge $E$ of nonzero height $r$, at most five distinct tetrahedra meet it. Call equality \emph{saturation}. In a sufficiently large cyclic base cover of degree $N$ prime to $r$, the lifts of $E$ with one omitted form a spanning tree. At saturation tree deletion gives a minimum, by the equality case of Paper~II \cite[\S2]{II}. With paths $1,E,\ldots,E^{N-1}$ from the root, a lifted edge $F$ from tree vertex $a$ to tree vertex $b$ reads
+\begin{equation}\label{eq:read}
+ E^a F E^{-b},\qquad
+ \alpha_{\rm new}=\frac{\alpha(F)+(a-b)r}{N}.
+\end{equation}
+Every nontrivial such loop occurs as an edge label, possibly with coincidences. One root is used for all readings, so distinct nonidentity elements up to inversion cannot coalesce. Nothing is inferred from a missing identity label. Tetrahedra disjoint from the tree in edge positions retain their full dual vertex links. A face between two such tetrahedra retains its pairing. The same conclusions apply to a single bridge meeting five distinct lifted tetrahedra in the bundle double cover.
+\item For fixed height, let $H$ be the maximum absolute edge height and $N_H$ the number attaining it. The local descent of Paper~II \cite[\S4]{II} gives a saturated highest edge or an octahedron move removing a highest edge and strictly decreasing $(H,N_H)$ lexicographically. We use descent only while $H>1$. In particular we do not use the hyperbolic centraliser argument of Paper~II, Lemma~4.2, to claim height one for a saturated edge.
+\end{enumerate}
+\subsection{Changing the fibre and the two-face obstruction}
+For the positive sign we use
+\begin{equation}\label{eq:heis}
+ G_n^+=\langle x,y,z\mid [z,x]=[z,y]=1,\ [x,y]=z^n\rangle,\qquad
+ \rho:G_n^+\longrightarrow G_n^+/\langle z\rangle=\Z^2 .
+\end{equation}
+Here $[g,f]=gfg^{-1}f^{-1}=z^{n\det(\rho g,\rho f)}$, so $\langle z\rangle$ is the entire centre. For any homomorphism $\phi:G_n^+\to\Z$ the relation $[x,y]=z^n$ gives $n\phi(z)=0$. Thus every integral class kills $z$ and factors through $\rho$. In particular a primitive class corresponds to a primitive integral linear form on the quotient lattice.
+\par Equip $\R^3$ with the group law
+\[
+ (X,Y,Z)(X',Y',Z')=(X+X',Y+Y',Z+Z'+nXY').
+\]
+The integer lattice, with the three coordinate generators $x,y,z$, is $G_n^+$ by the normal form in \eqref{eq:heis}. The quotient by its left translations fibres over the circle by $X\bmod 1$. More generally take any primitive integral linear form on $(X,Y)$. Its real kernel is an abelian plane, whose lattice is generated by $z$ and a lift of the primitive kernel direction. A one-parameter subgroup through a lattice element of height one trivialises the bundle over the line. In the quotient lattice the kernel direction and this complementary direction have determinant $\pm1$. The commutator of their lifts is therefore $z^{\pm n}$, so conjugation on the kernel lattice has shear of absolute value $n$. This verifies the same numerical and covering inputs for each new fibration.
+\begin{lem}\label{lem:obstruction}
+For either sign a map of a torus into $M_n^\pm$ sending a basis to a nontrivial horizontal element $f$ and a height-one element $g$ cannot have zero integral fundamental class image.
+\end{lem}
+\begin{proof}
+The elements commute. For the negative sign conjugation on the fibre has no fixed nonzero vector. For the positive sign the determinant formula forces $\rho f=0$ since the two heights are zero and one. In particular $f=z^j$ with $j\ne0$ by the specific hypothesis on $f$. Since $\rho g$ has value one under the original height, it is primitive. Choose a primitive class $\gamma$ killing the primitive vector $\rho g$. The torus lifts to the $\gamma$-cover $T^2\times\R$. In the basis $z,g$ of $\ker\gamma$ the lifted generators span a sublattice of index $|j|$. Projection to $T^2$ therefore has nonzero degree by the determinant formula for maps of tori. In the original manifold the $\gamma$-fibre has algebraic intersection one with a loop of $\gamma$-height one. Thus the class stays nonzero on projection.
+\end{proof}
+There are two points at which the Sol proof must change. We do not invoke Paper~II, Lemma~4.2, to deduce height one from saturation. A positive shear fixes a nonzero fibre direction, so the centraliser need not inject under height. We handle saturation separately in Sections~3 and~4. For the second point, Lemma~\ref{lem:obstruction} replaces the commutation obstruction in the proof of Paper~II, Proposition~5.1 \cite[\S5]{II}. The two-face torus there has its horizontal side nontrivial by its nonzero mod-two fibre colour. That side and an upward side form a basis in the abstract two-triangle torus. Its oriented image is the boundary of the sum of the component tetrahedra, contrary to Lemma~\ref{lem:obstruction}. 
+With these substitutions we use the four-triangle conclusion at height one, the mixed product and the horizontal layers of \cite[\S\S5--7]{II}. In particular the chosen cyclic cover is $T^2\times\R$. Parallelism of disjoint incompressible section tori follows by applying \cite[Prop.~1.11]{H} in a compact subproduct. This slab is irreducible, and the tori are closed and therefore boundary-incompressible. A closed horizontal surface cannot cover the annulus, and an incompressible vertical torus lies over a core circle. Thus this use of the product does not require uniqueness of the fibre class. The auxiliary closures in the horizontal layer argument can still be chosen of Sol type.
+\subsection{The band in coordinates}\label{sec:band}
+We detail the resulting model, including the information needed for marked reconstruction. A marking of a one-vertex torus is the unordered triple of its unoriented primitive edge slopes, pairwise of absolute determinant one. Markings are the vertices of the dual Farey tree, with diagonal exchanges as edges. For a height-one minimum the mid-level torus meets four tetrahedra in triangles and $q$ in squares. Cutting along horizontal faces gives one mixed band with ends at distance $D=q-1\ge1$, and the remaining tetrahedra layer along the rest of a fundamental segment of the monodromy axis \cite[\S\S6--7]{II}. The axis is a fan around the fixed slope. Choose a fibre basis $u,W$ so that its successive markings are
+\begin{equation}\label{eq:fan}
+ \Delta_r=\{u,W-ru,W-(r+1)u\},\quad
+ \Delta_0\longrightarrow\Delta_D\longrightarrow\Delta_n,\quad 1\le D\le n .
+\end{equation}
+The first arrow records the two end markings of the mixed band. Each step of the second arrow is a single tetrahedron changing the diagonal of a parallelogram. The horizontal edges after closing are precisely $u$ and $W-ru$ for $D\le r\le n+1$. Indeed the boundary starts at $\Delta_D$, each layer introduces the next slope, and the outer end is identified with the next copy of $\Delta_0$.
+Write a vertex in either level of a lifted band as $(\epsilon,p)$, $\epsilon=0,1$. Read every upward edge by the difference of its upper and lower coordinates $p$, up to a common translation arising from the choice of upper origin. For some positive $k,m$ the set of vectors is
+\begin{equation}\label{eq:rows}
+ S=\{P_l=lu:0\le l\le k\}\cup\{Q_l=W-lu:0\le l\le m\},\qquad k+m=q=D+1 .
+\end{equation}
+Here and below the mixed tetrahedra, up to simultaneous translation, can be read as follows. Put
+\[
+\begin{aligned}
+ T_-(a,b,c)&=\{(0,-a),(0,-b),(0,-c),(1,0)\},\\
+ T_+(a,b,c)&=\{(0,0),(1,a),(1,b),(1,c)\},\\
+ F(a,b,c,d)&=\{(0,0),(0,a-b),(1,a),(1,d)\},\qquad a+c=b+d .
+\end{aligned}
+\]
+The list is
+\begin{equation}\label{eq:list}
+\begin{array}{ll}
+ T_-(P_0,Q_0,P_1), & T_-(P_0,Q_0,Q_1),\\
+ T_+(P_k,Q_m,P_{k-1}),& T_+(P_k,Q_m,Q_{m-1}),\\
+ F(P_0,Q_1,Q_0,P_1),& F(P_k,P_{k-1},Q_m,Q_{m-1}),\\
+ F(w,w+u,w,w-u),& w=P_l\ (0<l<k),\ Q_l\ (0<l<m).
+\end{array}
+\end{equation}
+For clarity we give the coordinate reading of the grid construction of Paper~II \cite[\S9]{II}. In the plane take $u=(1,1), W=(q,0)$ and lattice $x-y\equiv0\bmod q$ in $\Z^2$. In the square with lower left corner $(i,j)$ the lower vertical chord is present at $i-j\equiv0$, the upper horizontal chord at $i-j\equiv k$. Take both at the midpoint. The lower and upper complementary regions containing an interior point $(x,y)$ off the chords have respective labels
+\[
+ \left(j+q\left\lfloor\tfrac{x-j-1/2}{q}\right\rfloor,j\right),\qquad
+ \left(i,i+q\left\lfloor\tfrac{y-i+k-1/2}{q}\right\rfloor\right).
+\]
+Each is constant up to the next chord in its strip and equivariant under lattice translations. Taking upper minus lower in $j=0$, $0\le i<q$, gives \eqref{eq:rows}. At the two cut squares the chord ends give the first two lines of \eqref{eq:list} and the associated grid crossings give the third. At every remaining crossing one region contributes twice, opposite itself, giving the last line. Conversely every $k,m$ in \eqref{eq:rows} specifies such a grid. The band has $D+5$ tetrahedra, so adding the remaining $n-D$ layers gives a minimum.
+\begin{lem}[Marked reconstruction]\label{lem:recon}
+The upward edge labels and the conjugation action determine the marked height-one minimum. A group isomorphism respecting the chosen heights up to sign and carrying the upward labels to their counterparts, reoriented as necessary, induces a unique combinatorial isomorphism fixing the chosen lift of the vertex.
+\end{lem}
+\begin{proof}
+Within a row the differences are multiples of $u$. Across rows they are, up to sign, $W-(i+j)u$ with $0\le i+j\le q$, primitive since $u,W$ form a basis. The primitive slopes of $S-S$ are $u$ and $W-ru$ for $0\le r\le q$. Among the latter the absolute determinant is the difference of indices in absolute value. Hence the only markings they form with $u$ are those of the band. Conjugation orients this path. When $D=1$ the two end markings share two slopes. The nontrivial projective shear fixes exactly one of them, namely $u$. On choosing a sign for $u$ the departing slope gives $W$ with sign fixed by the path. The unique pair with difference $W$ gives $P_0,Q_0$. Simultaneous sign change exchanges the rows. For the reverse path the rows start at $P_k,Q_m$, with step $-u$ and initial difference $W-qu$ before reorienting the edge vectors. In particular the list works in either direction.
+A mixed face is specified up to translation by two distinct upward vectors and the level of its horizontal side. For the lower level the pairs are neighbours in either row and
+\[
+ \{P_0,Q_0\},\quad \{P_0,Q_1\},\quad \{P_1,Q_0\}.
+\]
+To check incidences directly, the square $F(a,b,c,d)$ contributes the lower pairs $\{a,b\},\{c,d\}$ and the upper pairs $\{a,d\},\{b,c\}$. Each triangle block gives the three pairs of its triple at the indicated end. Thus the two lower triangles give two copies of $\{P_0,Q_0\}$ and one each of the other two displayed cross-row pairs. The first end square supplies the latter two again. On either row of length $l$, the interior squares centred at indices $1,\ldots,l-1$ each supply both adjacent pairs. The missing first and last incidences come from the lower triangle and the other end square, respectively. For $l=1$ those two supply the same pair, with no interior square. The upper count is the reversed list, with the roles of end squares interchanged. This accounts for $2(q+3)$ mixed face positions per level, hence all $4q+12$.
+In \eqref{eq:list} each pair at its level occurs twice, with a unique matching translation. Indeed the vector pair fixes the common opposite vertex and the other two vertices after translation. The two faces with these data must therefore pair in the quotient and represent a single face for a specified lifted vertex triple. The two triangles of a fixed torus marking have distinct translation classes. Horizontal tetrahedra are the parallelograms of the prescribed nonrepeating path. Thus the lifted simplices are determined by their vertex sets. The group map acts affinely on the levels, exchanging them if the height sign changes. The preceding rules send all tetrahedra and pairings to their counterparts and descend equivariantly. Uniqueness follows from the lifted vertex sets. All upward labels have height one and are distinct by the two rows. The horizontal list after \eqref{eq:fan} consists of distinct primitive slopes, so gives nonidentity labels distinct up to inversion. Height separates the two lists. This proves strong essentiality in the height-one model.
+\end{proof}
+\begin{lem}\label{lem:reverse}
+An octahedron move on a height-one minimum preserves the height-one property for the same class.
+\end{lem}
+\begin{proof}
+A new diagonal of height two would force the old diagonal to be horizontal and its equator to have cyclic heights $1,0,-1,0$ relative to it. Thus its four incident tetrahedra would all be of type $31$. The slope $u$ meets a square tetrahedron in \eqref{eq:list}. Every other horizontal edge meets a layer when $D<n$, since each interface edge occurs in the adjacent diagonal exchange. For $D=n$ the lower end square meets $W-u$ in its own frame. Transporting this slope by the gluing from $\Delta_0$ to $\Delta_n$ gives $W-(n+1)u$ in the upper frame. The upper end square meets $W-nu$ there. Thus the two remaining horizontal edges each meet a square, even for $D=n=1$. This excludes the required equator.
+\end{proof}
+\section{Positive trace}\label{sec:positive}
+\subsection{Concentration at a saturated edge}
+Suppose first that a saturated edge $E$ with $\rho E\ne0$ exists. Complete the primitive direction of $\rho E$ to a basis $p,q_0$ of the quotient lattice and write $\rho E=dp$, $d>0$. Take
+\[
+ \beta(ap+bq_0)=b,\qquad \alpha(ap+bq_0)=Ka+b,
+ \qquad K>\max_F|\beta(F)|,
+\]
+where $F$ ranges over edges and we suppress $\rho$. The form $\alpha$ is primitive since it takes value one on $q_0$. In the $\alpha$-base cover of sufficiently large degree $N>20$ prime to $Kd$, delete the tree over $E$. In every tetrahedron avoiding $E$, corners at distinct $\beta$-heights still have distinct new heights in each of the $N$ copies. Indeed their old $\alpha$-difference is nonzero modulo $K$, whereas the correction in \eqref{eq:read} is divisible by $K$.
+Any refinement of a partition of type $31,211,1111$ is again in this list. A single such old tetrahedron off the star would therefore supply $N>20$ distinct blocks of these types, since all its copies survive. The uniform estimate of Section~\ref{sec:inputs} thus allows only types $4,22$ away from $E$. Inside its star the endpoints of $E$ have the same $\beta$-height. In particular there is no type $1111$, and every tetrahedron of type $211$ has $E$ as its unique horizontal edge. There are at most five such tetrahedra.
+\begin{lem}[Corner uniqueness]\label{lem:corner}
+Two distinct triangular faces cannot have corners with the same pair of outgoing directed edges, if the underlying edges are distinct.
+\end{lem}
+\begin{proof}
+Take the dual spine of the one-vertex minimum. Its regions are open discs dual to edges, its open triple lines are dual to faces, and the complement is an open ball. Thus it is a standard skeleton with empty boundary marking in the sense of \cite[\S2]{MP9}. Its true vertices count the tetrahedra, so it is minimal by equality of spine and triangulation complexity for these bundles.
+Fix the two actual edge germs directed out of the corner, as in Figure~\ref{fig:discs}. The two distinct edges give different open dual discs, and the two distinct faces give different open triple lines. In the two open dual discs draw arcs joining the two triple lines dual to the given faces. Choose endpoints on the lines at the same points for both arcs. The resulting simple loop lifts closed to the boundary of the complementary ball. Indeed an outgoing edge germ specifies a copy of the corresponding disc on that sphere, and the two corners give adjacencies of the same two copies. The interiors of the arcs are embedded in disjoint open discs, and their common endpoints project to distinct points. The lifted loop is therefore simple.
+ Coning the lift in the abstract complementary ball, whose interior maps homeomorphically to the open complement, gives an external disc, with embedded boundary in the spine. The loop has length two and crosses distinct triple lines. A loop of length two in a point link at a triple line crosses that same line twice, and a simple cycle in a true vertex link $K_4$ has length at least three. Thus this loop is non-fake in the terminology of \cite[Theorem 3.8]{MP9}, contradicting minimality.
+\end{proof}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,scale=.91]
+\draw[thick,ink] (-5,0)--(-3.6,1.08)--(-3.6,-1.08)--cycle;
+\draw[->,thick,pine] (-5,0)--(-3.96,.80) node[midway,above left] {$e$};
+\draw[->,thick,ember] (-5,0)--(-3.96,-.80) node[midway,below left] {$f$};
+\fill[ink] (-5,0) circle(1.8pt);
+\node at (-4.2,-1.42) {outgoing germs};
+\begin{scope}[xshift=1.7cm]
+\fill[pine!9] (-2.3,0) arc(180:0:2.3 and 1.1)--cycle;
+\fill[ember!8] (-2.3,0) arc(180:360:2.3 and 1.1)--cycle;
+\draw[ink] (0,0) ellipse(2.3 and 1.1);
+\draw[ink,densely dotted] (-2.3,0)--(2.3,0);
+\draw[ink,very thick] (-1.97,0)--(-1.26,0) (1.26,0)--(1.97,0);
+\draw[pine,very thick] (-1.6,0) .. controls (-1.2,.85) and (1.2,.85) .. (1.6,0);
+\draw[ember,very thick] (-1.6,0) .. controls (-1.2,-.85) and (1.2,-.85) .. (1.6,0);
+\foreach \a/\b in {-1.6/1,1.6/2}{\fill[ink] (\a,0) circle (2pt);\node[above] at (\a,.08) {$t_{\b}$};}
+\node at (0,.84) {$D_{\vec e}$};\node at (0,-.84) {$D_{\vec f}$};
+\node at (0,-1.42) {selected disc sides};
+\end{scope}
+\end{tikzpicture}
+\caption{The outgoing germs $\vec e,\vec f$ select the indicated sides of the dual discs on the boundary of the complementary ball. The arrows refer to the germs only. The arcs join points on distinct triple lines $t_1,t_2$. Only the two heavy seam segments represent prescribed adjacencies.}\label{fig:discs}
+\end{figure}
+\begin{lem}\label{lem:cycles}
+There are no tetrahedra of type $211$ for $\beta$.
+\end{lem}
+\begin{proof}
+Faces with three distinct heights join tetrahedra of this type in cycles, since each has two such face occurrences. This degree-two incidence graph counts loops twice, so a component visits each of its tetrahedra just once in one traversal. Develop one cycle in the universal cover, keeping the three positions of a face in increasing height order. At each step just one position moves by right multiplication by $E$ or $E^{-1}$. The three heights remain fixed. With $g_l$ the initial vertices and $s_l$ the signed numbers of steps, the common return translation satisfies
+\[
+ w=g_l E^{s_l}g_l^{-1}\qquad(1\le l\le3).
+\]
+Projection by $\rho$ makes the three $s_l$ equal. A nonzero common value would imply that $g_j^{-1}g_l$ commutes with a nonzero power of $E$, impossible by \eqref{eq:heis} and the distinct $\beta$-heights. Thus all three sums vanish. The cycle visits at most five tetrahedra, so has length two or four.
+Two consecutive inverse steps at one position are impossible. At their common face let $x$ be the moving corner, $y$ a stationary one and $x_0,x_2$ the outer corners. The faces $x_0xy,x_2xy$ show at $x$ the same directed $E$ and the same outgoing edge $xy$, distinct by height. The edge $xy$ is the actual common edge of the glued face and the inverse step uses the same directed occurrence of the global edge $E$ out of $x$. Lemma~\ref{lem:corner} forces these face occurrences to be paired. The unique horizontal side and its direction fix $x$, hence also $y$. The link around $xy$ closes after two sectors, contrary to the degree bound.
+The only remaining cyclic order alternates two moving positions, with a third corner $z_0$ fixed. The tetrahedra are
+\[
+\begin{array}{ll}
+ [x_0,x_1,y_0,z_0],&[x_1,y_0,y_1,z_0],\\
+ {[x_1,x_0,y_1,z_0]},&[x_0,y_1,y_0,z_0].
+\end{array}
+\]
+In the first and third tetrahedra the faces $x_0x_1z_0$ have the same outgoing pair at $x_1$, since $x_1z_0$ is carried through the second tetrahedron. They must be paired, as must the faces $y_0y_1z_0$ in the second and fourth. These identifications preserve $z_0$. The four $z_0$ corners therefore form a closed union of link triangles, with all sides paired internally. Specifically, the four intervening three-height identifications use eight of the twelve link sides. The two face identifications just forced use the remaining four. Along each intervening face the fixed $z_0$ position is distinguished by its height, and on each forced pair it is opposite the unique horizontal side. The connected vertex link has $4(n+5)>4$ triangles, a contradiction.
+\end{proof}
+Every face now uses at most two heights. Give each positive absolute edge height $l$ a free generator $a_l$ and map edges of heights $l,-l,0$ to $a_l,a_l^{-1},1$ respectively. The triangular relations cancel, giving an epimorphism onto this free group. The group $G_n^+$ is nilpotent, so the free group has rank at most one. Primitivity of $\beta$ then forces height one.
+Starting from an arbitrary minimum choose any primitive height and use the descent in Section~\ref{sec:inputs} until height one or a saturated highest edge occurs. In the latter case the argument just given supplies a possibly different height-one class. The highest edge has nonzero projection to the central quotient since the current height factors through that quotient. Keep the newly found primitive class fixed through every inverse exchange, irrespective of the height originally used for descent. Follow the moves back using Lemma~\ref{lem:reverse} for this class. Thus every minimum admits a height-one description.
+\subsection{Three directions and the stabiliser}
+By \eqref{eq:fan} and \eqref{eq:rows} exactly one edge projects to zero under $\rho$. In a basis $p_1,p_2$ of the quotient lattice, given by the images of $W$ and a suitable upward edge, the other unoriented projections have multiplicities
+\begin{equation}\label{eq:mult}
+\begin{array}{c|ccc}
+ &p_1&p_2&p_1+p_2\\ \hline
+ \# & n-D+2&k+1&m+1 .
+\end{array}
+\end{equation}
+A primitive form bounded by one on these vectors must kill one of them, since three odd values cannot satisfy the addition relation. Conversely the primitive annihilator of each direction works. Each direction can therefore play the horizontal role. The three multiplicities less one give the invariant triple $(c,a,b)=(n-D+1,k,m)$. All positive triples of sum $n+2$ occur by the construction in Section~\ref{sec:band}. For a fixed horizontal choice the value of $D$ and the unordered pair of row lengths are fixed. Integral shears commuting with the monodromy move the initial marking to any other on the axis, and simultaneous negation exchanges rows. The list \eqref{eq:list} and the remaining path give uniqueness. The count follows by summing over the least part, with $s=n+2$,
+\[
+ \sum_{r=1}^{\lfloor s/3\rfloor}
+ \big(\lfloor(s-r)/2\rfloor-r+1\big)=\left\lfloor (s^2+3)/12\right\rfloor ,
+\]
+by separating $s$ modulo six.
+The three unoriented directions have stabiliser $C_2\times S_3$ in $\GL(2,\Z)$, by permuting $p_1,p_2,-p_1-p_2$ and applying a common sign. A combinatorial automorphism preserves multiplicities. Its action on the lattice is faithful, since an element in the kernel can only translate the central exponents in two basis directions. Each set of exponents is finite and nonempty, so both translations vanish, and Lemma~\ref{lem:recon} applies.
+Conversely let $R$ preserve the weighted directions. For a height-one class $\beta$ on the source take $\beta R^{-1}$ on the target. The upward directions form a lattice basis. Send their chosen lifts to lifts of the image basis, and $z$ to $z^{\det R}$. This defines a group isomorphism by \eqref{eq:heis}. Each upward row is a consecutive interval of central exponents by \eqref{eq:rows}, so two independent central adjustments match both intervals exactly. Lemma~\ref{lem:recon} gives a combinatorial automorphism. This proves Theorem~\ref{th:positive}. We will also use the following consequence.
+\begin{prop}\label{prop:width}
+In $M_n^+$ each nonzero edge projection is primitive. Any two have absolute determinant at most one. In a fixed oriented direction the width of the central exponents is at most $n$.
+\end{prop}
+\begin{proof}
+Use \eqref{eq:mult}, then take the chosen direction horizontal in \eqref{eq:fan}. Its exponent interval has width $n-D+1\le n$.
+\end{proof}
+\section{Negative trace and the separation of the families}\label{sec:neg}
+Write
+\begin{equation}\label{eq:neg}
+ G_n^-=\langle z,a,t\mid [z,a]=1,\quad tzt^{-1}=z^{-1},\quad tat^{-1}=a^{-1}z^{-n}\rangle .
+\end{equation}
+Abelianisation gives a unique primitive height $\nu$ up to sign, the exponent of $t$. The following table distinguishes the cover from the quotient used to read edge labels.
+\[
+\begin{array}{lll}
+\toprule
+\text{Group}&\text{Description}&\text{Coordinates}\\
+\midrule
+G_n^- & \text{bundle group} & z^wa^bt^\nu\\
+G_{\rm ev}=\ker(\nu\bmod 2)&\pi_1(M_{2n}^+) & z^wa^b(t^2)^l\\
+K=G_n^-/\langle z\rangle &\text{Klein bottle group} &(b,\nu)\\
+\bottomrule
+\end{array}
+\]
+The even subgroup is characteristic, hence so is its centre $\langle z\rangle$. The quotient map to $K$ and the product there are
+\[
+ z^wa^bt^\nu\mapsto(b,\nu),\qquad (b,\nu)(d,l)=(b+(-1)^\nu d,\nu+l).
+\]
+Use the following letters for projections up to inversion. Changing the height-one generator translates the odd $b$ values and reversing $a,z$ together reverses them.
+\begin{equation}\label{eq:labels}
+ Z=(0,0),\quad X=(0,1),\quad Y=(1,1),\quad U=(1,0),\quad V=(0,2).
+\end{equation}
+\subsection{Saturating a bridge}
+A bridge is a lift of an odd edge to the double cover defined by height modulo two. Call the edge bridge-saturated if its bridge meets five distinct lifted tetrahedra. This condition counts in the cover, whereas ordinary saturation counts downstairs. No bridge meets more than five, by tree deletion and $2(n+5)-(2n+5)=5$.
+\begin{lem}\label{lem:bridge}
+A finite sequence of octahedron moves, each replacing an odd edge by an even edge, leads to a bridge-saturated edge. If all even edges have $b=0$ and at least two odd $b$ values occur, one may achieve saturation within any prescribed odd $b$ value, changing only its mixed tetrahedra and preserving every other mixed face pairing.
+\end{lem}
+\begin{proof}
+Use the repeated-sector and degree-five arguments of Paper~I \cite[\S\S5--7]{I}. We spell out the localisation. In the restricted case vertices of the same parity in a lifted tetrahedron have equal $b$ coordinates. All odd edges in that tetrahedron thus have the same $b$ value, independent of edge orientation. A mixed face has two such edges. Consequently the selected collection is closed under passing to neighbouring bridges in a mixed tetrahedron, crossing mixed faces, and applying the deck involution. In the unrestricted case take all bridges.
+Until saturation every bridge considered meets at most four lifted tetrahedra. There are $2(n+5)>4$ lifted tetrahedra, so these stars are non-exhaustive. The auxiliary bridges $x,y$ of Paper~I, Lemma~6.1, are in the repeated tetrahedron and belong to this same collection. The repeated-sector lemma therefore bounds its degree by five. The degree-five proof in Paper~I uses this bound only on bridges of the same local collection and produces an odd-to-even octahedron move. In the restricted case its developed star projects into a left coset of $\langle(b,1)\rangle$ in $K$, so the new even edge still has $b=0$. The boundary retains odd edges of that value.
+If there is no degree-five bridge, consider the selected components of the canonical parity surface downstairs. Each component contains a normal disc and hence meets some edge loop transversely exactly once, since the canonical surface meets each edge at most once. A sphere separates by irreducibility, so cannot have this property.
+\par A projective plane is excluded separately. The bundle group is torsion-free, being an extension of $\Z$ by $\Z^2$. Thus an embedded projective plane would induce the trivial map on fundamental groups and lift to an embedding in the universal cover $\R^3$. This is impossible, since a closed connected PL surface embedded in $\R^3$ separates and is orientable. All selected components therefore have nonpositive Euler characteristic, as do their finite covers. On their lifted union $S'$ the incidence count gives
+\[
+ 0\ge4\chi(S')=\#\{\text{triangles}\}+\sum_{v\in V(S')}(4-\deg v)\ge0 .
+\]
+Thus every selected piece is a square. All faces of a square tetrahedron are mixed, so connectedness propagates this type and selection everywhere. This contradicts the other odd value in the restricted case. In the unrestricted case the two monochromatic graphs thicken to solid tori with common torus boundary by the all-square argument in Paper~I. Their union cannot have the noncyclic group of $M_{2n}^+$. Hence a move exists until saturation, and their number is finite since the odd count decreases.
+\end{proof}
+Suppose $C$ is bridge-saturated. Normalise its projection to $(0,r)$ with $r>0$. Delete one lift in the double cover using paths $1,C$. In the central quotient of the new positive minimum the two readings of an odd edge $(b,l)$ and an even edge $(b,2d)$ are respectively
+\begin{equation}\label{eq:double}
+ \left(b,\frac{l-r}{2}\right),\quad \left(-b,\frac{l+r}{2}\right)
+ \qquad\qquad (b,d),\quad(-b,d).
+\end{equation}
+The other lift of $C$ gives $(0,r)$, so Proposition~\ref{prop:width} forces $r=1$. The odd pair has determinant $bl$, whence $|b|=|l|=1$ if $b\ne0$. When $b=0$, the two vertical coordinates are consecutive integers. Each nonzero one has absolute value one by primitivity, so $l=\pm1$. No constraint is being imposed on an identity reading. With all odd heights oriented positively, both signs $b=\pm1$ cannot occur, as they would give $(1,1),(-1,1)$ of determinant two. For even edges $2|bd|\le1$, hence $bd=0$. After normalisation the only possible projections are \eqref{eq:labels}.
+\subsection{A width obstruction}
+The three applications below concern different triangulations. We record the ambient minimum for each estimate.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Operation & Resulting minimum & Quantity controlled\\\midrule
+Before any move & $M_n^-$ & original $U$ exponents $J$\\
+Delete a saturated bridge & $M_{2n}^+$ & width of $J\cup(J+n)$\\
+Delete a tree in an odd base pullback & $M_{Nn}^-$ & width of the lifted $U$ readings\\\bottomrule
+\end{tabular}
+\end{center}
+The last row assumes a saturated $V$ edge downstairs. We will rule it out by applying the estimate of the first row with $n$ replaced by $Nn$.
+All original even edges survive the unrestricted sequence in Lemma~\ref{lem:bridge}, so their projections already belong to $Z,U,V$. Orient the $U$ edges as $az^w$ and write $J$ for the set of exponents. If nonempty, it satisfies
+\begin{equation}\label{eq:width}
+ \max J-\min J\le n .
+\end{equation}
+Indeed after reaching saturation the two readings, oriented alike, are $az^w$ and $(Caz^w C^{-1})^{-1}=az^{w+n}$. Thus one direction in the positive minimum of parameter $2n$ contains $J\cup(J+n)$, and Proposition~\ref{prop:width} applies. Possible identifications under tree deletion cannot identify distinct exponents.
+If there is a $U$ edge, no $V$ edge $E=z^w t^2$ is saturated downstairs. Otherwise delete the tree over $E$ in a sufficiently large odd cyclic base cover of degree $N$. The lifts of one $az^s$ give
+\[
+ E^l az^s E^{-l}=az^{s+2nl},\qquad 0\le l<N .
+\]
+The projections of all these readings are $U$, so none is an identity, and distinct exponents do not give inverse elements since the $a$-coordinate is fixed at one. In the marking $z,a,t^N$ these have width $2n(N-1)>Nn$, violating \eqref{eq:width} for the new negative minimum, which still has negative trace because $N$ is odd. An odd highest edge of height greater than one cannot be saturated downstairs either. Five different base tetrahedra give at least five distinct lifted tetrahedra at a bridge, forcing height one by \eqref{eq:double}. Thus descent above height one retains the $U$ edge and always applies. Lemma~\ref{lem:reverse} along the reverse path shows that the starting height was one.
+This gives family $A$. The model of Section~\ref{sec:band} has one $Z$, two odd rows $X,Y$ and the noncentral horizontal edges $U$. Put
+\begin{equation}\label{eq:A}
+ i=k-1,\quad j=m-1,\quad h=n-D,\qquad
+ (\#X,\#Y,\#U)=(i+2,j+2,h+2).
+\end{equation}
+Every such parameter occurs. The horizontal direction is distinguished intrinsically. As before, powers of $L$ move the starting marking and simultaneous negation exchanges rows, so only $i,j$ are unordered.
+\subsection{When there are no $U$ edges}\label{sec:noU}
+All even edges now have $b=0$. There must be at least two odd $b$ values, since otherwise all projections generate at most a cyclic subgroup of $K$. To control an arbitrary row of odd edges, saturate a different row by Lemma~\ref{lem:bridge}. No old value disappears, and the specified untouched row is read by \eqref{eq:double}. Hence all original odd heights have absolute value one and there are precisely two adjacent values of $b$, normalised to $0,1$. A $V$ edge must occur, since otherwise the triangulation has height one, which forces a $U$ edge by \eqref{eq:A}. This is the remaining case $B$.
+\section{Two twisted interval bundles}\label{sec:twist}
+The two odd rows now have a geometric interpretation. Each will give one twisted interval bundle. We first locate the two ends in a cover, where we can measure the gap between them on the Farey tree. We then take the quotient and read off the edge labels. Figure~\ref{fig:rowsinterval} records both descriptions for the same example as Figure~\ref{fig:axis}.
+\par
+For family $B$ write $u=z^{-1},v=t^2$, use additive notation on $H=\langle u,v\rangle$, and use $X=t,Y=at$ also for the chosen lifts of the odd projections. Directly from \eqref{eq:neg},
+\begin{equation}\label{eq:reflect}
+\begin{aligned}
+ X^2&=v,& \sigma_X(u)&=-u,&\sigma_X(v)&=v,\\
+ Y^2&=v+nu,&\sigma_Y(u)&=-u,&\sigma_Y(v)&=v+2nu ,
+\end{aligned}
+\end{equation}
+where $\sigma$ denotes conjugation. The subgroup $H$ is normal, the quotient infinite dihedral. In the $H$-cover the vertices have distinct coordinates
+\[
+ s(g)=b(g)+(-1)^{\nu(g)}/4,\qquad
+ X:s\mapsto-s,\quad Y:s\mapsto1-s,\quad a:s\mapsto s+1 .
+\]
+Extend $s$ affinely in each tetrahedron. Even edges are horizontal. The $X$ tetrahedra straddle integers and the $Y$ tetrahedra straddle half-integers. There is one band of each kind in a period of the even double cover. For now a band means all tetrahedra crossing a given centre glued along mixed faces only.
+\begin{lem}\label{lem:passive}
+Each such band is the complete mixed band of a height-one triangulation of $M_{2n}^+$, with horizontal lattice $H$.
+\end{lem}
+\begin{proof}
+Keep one odd value $d$ untouched. Saturate the other value $c$ by Lemma~\ref{lem:bridge} and delete a saturated bridge in the even double cover. For heights on the two sheets use
+\[
+ b_c(g)=b(g)-c\,(1-(-1)^{\nu(g)})/2 .
+\]
+This function transforms by translation by $b$ under the even subgroup. The deleted bridge has zero difference, all even and $c$ edges are horizontal, and the two lifts of every $d$ edge have differences of absolute value $|d-c|=1$. Thus the primitive class $b$ gives height one after deletion. Indeed the surviving tetrahedra exhaust the new tetrahedron count, and all edge differences in them are read along the tree paths.
+Every $d$ tetrahedron avoids the bridge, and both sides of each of its mixed faces are $d$ tetrahedra. The intact links in the equality case in Section~\ref{sec:inputs} retain these pairings. No other tetrahedron is mixed for $b_c$. In a period all these pieces form exactly the original abstract band, since each of the two sheets of its quotient occurs once. This argument makes no claim about the old gluings along horizontal end faces. Return to the original triangulation and repeat with the values exchanged. In each application the recovered band is the untouched one, so both assertions hold for the original triangulation.
+\end{proof}
+\subsection{The intervening layers}
+The $H$-cover is $T^2\times\R$, since in the even subgroup it is the cyclic cover for $b$. The function $s$ is proper by periodicity and compactness of a period. Each centre torus separates the two ends and represents a generator of second homology, by intersection with a proper arc from end to end. Projection to $T^2$ has degree $\pm1$, so its fundamental group maps isomorphically to $H$. The parallelism argument of Section~\ref{sec:inputs} gives a product between consecutive centre tori.
+Between $s=0$ and $s=1/2$ the half-bands are product collars. Each inner end maps by a map homotopic to its centre inclusion. Thus the three end edges remain distinct by their slopes, and the two end triangles cannot map to a single face, since an oriented fundamental cycle supported on one triangle would have nonzero boundary. Each inner end therefore embeds. All horizontal tetrahedra in between have their vertices at the unique vertex of level $1/4$. These are the hypotheses of the horizontal layer result of Paper~II \cite[\S7]{II}, allowing the two ends to meet. Let $P,Q$ be the end markings, $d=d(P,Q)$, and let $h$ count the intervening tetrahedra. Then $h\ge d$, with layering at equality.
+Let $D_X=d(\sigma_XP,P)$ and $D_Y=d(Q,\sigma_YQ)$. One period goes from $\sigma_XP$ through $P,Q,\sigma_YQ$ to $\sigma_YP$. Its endpoints differ by $\sigma_Y\sigma_X$, a translation of length $2n$. By Lemma~\ref{lem:passive} and the double cover count,
+\[
+ 2n+10=(D_X+5)+(D_Y+5)+2h
+ \ \ge\ D_X+D_Y+2d+10\ \ge\ 2n+10 .
+\]
+All inequalities are equalities. The path runs along the translation axis without backtracking, as in Figure~\ref{fig:axis}. With $T_r=\{u,v+ru,v+(r+1)u\}$ the reflections send $r$ to $-r-1$ and $2n-r-1$. Their centres are edge midpoints. Thus for unique $i,j\ge0$ in the specified order,
+\begin{equation}\label{eq:indices}
+ P=T_i,\quad Q=T_{n-j-1},\qquad D_X=2i+1,\quad D_Y=2j+1,\quad h=n-1-i-j .
+\end{equation}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.82cm]
+\draw[ink!50,thick](-.5,0)--(11.5,0);
+\draw[pine,line width=2pt](0,0)--(3,0) (5,0)--(10,0);
+\draw[ember,line width=2pt](3,0)--(5,0);
+\foreach \t in {0,...,11}\fill[ink](\t,0)circle(1.7pt);
+\foreach \t/\p in {0/-2,3/1,5/3,10/8,11/9}\node[below=4pt] at (\t,0){$T_{\p}$};
+\foreach \t/\p in {1.5/X,7.5/Y}{
+\draw[pine,dashed](\t,-.42)--(\t,.8);
+\node[above,pine] at (\t,.78){$\sigma_{\p}$};}
+\node[above,ember]at(4,.12){$h=2$};
+\end{tikzpicture}
+\caption{Part of the axis for $n=6$, $i=1$, $j=2$. Each green band straddles a reflection centre. The intervening segment is repeated by reflection.}\label{fig:axis}
+\end{figure}
+\subsection{The involution of a band}\label{sec:involution}
+At the $X$ end put $v_*=v$, $k=i+1$, and at the $Y$ end put $v_*=v+nu$, $k=j+1$. In coordinates based on $u,v_*$ the band runs from $T_{-k}$ to $T_{k-1}$ with indices now relative to the centre. In \eqref{eq:rows} take $W=ku-v_*$. The two row lengths initially sum to $2k$. The involution switches levels with linear part $\sigma(u)=-u,\ \sigma(v_*)=v_*$. For the linear part the two operations are
+\[
+ w\xrightarrow{\ \text{exchange levels}\ }\sigma w
+ \xrightarrow{\ \text{orient upward}\ }-\sigma w .
+\]
+The minus sign is forced by the direction used for the edge labels. The affine map on the vectors has coefficient $-1$ in the $v_*$ coordinate, so it permutes the two distinct row levels by a reflection and exchanges them. Its $u$ coefficient is $+1$ and preserves the order within a row. Both lengths are $k$, and the only possible action is
+\begin{equation}\label{eq:pair}
+ w\longmapsto-\sigma w-v_*,\qquad P_l\longleftrightarrow Q_{k-l}.
+\end{equation}
+Conversely send $(0,p)$ to $(1,\sigma p)$ and $(1,p)$ to $(0,\sigma p+v_*)$. Formula \eqref{eq:list} interchanges the two triangle pairs and the end squares, and matches the interior squares in opposite rows. The mixed pairings and end markings are preserved. Any other choice with \eqref{eq:pair} differs by a common lattice translation, hence gives the same involution. Its square upstairs translates by $v_*$. After changing the lift by $w\in H$ the square translates by $v_*+w+\sigma w$, an odd multiple of $v_*$. This excludes fixed points in the quotient, since a fixed point would have a lift fixed by some such choice.
+The quotient is the orientable twisted interval bundle over the Klein bottle. In fact choose a product structure on one half of the band and extend it by the involution. The middle torus quotients by a free orientation-reversing involution, hence to a Klein bottle. Equivalently this action is conjugate on the marked torus to $p\mapsto\sigma p+v_*/2$. To see the marking assertion, lift a homeomorphism of the quotient Klein bottle with the standard one to their orientation covers. Its linear action on homology commutes with $\sigma$, hence is diagonal with entries $\pm1$ in the given basis. Composing with its inverse linear map preserves the standard involution modulo the lattice and makes the conjugacy homologically trivial.
+\subsection{Realisation and uniqueness}
+Construct both bands and the intervening layers by \eqref{eq:indices} and \eqref{eq:pair}, gluing equal marked ends directly if $h=0$. A specified integral homology identification of two marked one-vertex tori carrying the slope triples to one another gives a unique simplicial identification, as seen by lifting the two triangles to the lattice. If only slopes are specified, an overall negation at an end makes no difference. In the grid of Section~\ref{sec:band} the half-turn about the centre of the lower chord square preserves both chord classes, since $k=-k\bmod 2k$. It induces $-I$ and commutes with the involution by its uniqueness.
+For the topological identification, homologically trivial torus maps are isotopic to the identity, so the marked conjugacies above can be absorbed in collars. Use the affine action on $p=xu+yv$ and $s\in\R$ given by the lattice and
+\[
+ X(p,s)=(\sigma_X p+v/2,-s),\qquad
+ Y(p,s)=(\sigma_Y p+(v+nu)/2,1-s).
+\]
+In real coordinates
+\[
+ R=x-s(2ny-n/2),\qquad S=-s,\qquad T=2y
+\]
+the maps $u$ and $XY^{-1}=a^{-1}$ translate $R$ and $S$ by one respectively, while $X$ sends $(R,S,T)$ to $(-R-nS,-S,T+1)$. This gives $M_n^-$, with the equivalent inverse gluing if the base direction is reversed. The two ends contain $i+3,j+3$ tetrahedra, so the total is $n+5$.
+There is one $Z$ edge. The other even edges are $v+ru$ for $i\le r\le n-j$, and the quotient rows give
+\begin{equation}\label{eq:B}
+ (\#X,\#Y,\#V)=(i+2,j+2,h+2).
+\end{equation}
+\par
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[pine!10] (0,0) rectangle (3.55,1.46);
+\fill[ember!9] (3.55,0) rectangle (8.65,1.46);
+\fill[pine!10] (8.65,0) rectangle (12.2,1.46);
+\draw[ink!55] (0,0) rectangle (12.2,1.46);
+\foreach \xx in {3.55,8.65} \draw[ink!65] (\xx,0)--(\xx,1.46);
+\node at (1.775,1.05) {Twisted $X$ end};
+\node at (10.425,1.05) {Twisted $Y$ end};
+\node at (6.1,1.05) {Two horizontal layers};
+\node[pine] at (1.775,.42) {$i=1$,\quad $\#X=3$};
+\node[pine] at (10.425,.42) {$j=2$,\quad $\#Y=4$};
+\node[ember] at (6.1,.42) {$h=2$,\quad $\#V=4$};
+\draw[<->,thick,pine] (1.78,1.67)--node[above]{$i\leftrightarrow h$}(5.65,1.67);
+\draw[<->,thick,pine] (6.55,1.67)--node[above]{$h\leftrightarrow j$}(10.42,1.67);
+\draw[ink] (3.1,-.85)--(9.1,-.85);
+\foreach \r/\xx in {1/3.1,2/5.1,3/7.1,4/9.1}{
+\fill[ember] (\xx,-.85) circle(2pt);
+\node[below] at (\xx,-.94) {$v+\ifnum\r=1\relax u\else\r u\fi$};}
+\draw[pine,thick] (3.1,-.67)--(3.1,-.46)--(5.1,-.46)--(5.1,-.67);
+\draw[pine,thick] (7.1,-.67)--(7.1,-.46)--(9.1,-.46)--(9.1,-.67);
+\node[left] at (2.78,-.85) {$r=i$};
+\node[right] at (9.42,-.85) {$r=n-j$};
+\end{tikzpicture}
+\caption{Family $B$ for $n=6$ and $(i,j,h)=(1,2,2)$. Above, the two odd rows belong to the two twisted ends. The arrows indicate unit transfers by octahedron moves, as proved in Section~7.2. Below, the four height-two labels have indices $1,\ldots,4$. The brackets pick out the pairs in the markings $T_1$ and $T_3$. Both markings also contain $u$.}\label{fig:rowsinterval}
+\end{figure}
+\par
+Exchanging the two ends by $u\mapsto-u,\ v\mapsto v+nu$ sends $T_r$ to $T_{n-r-1}$ and interchanges the reflections. Conversely the unordered odd multiplicities are intrinsic, since the quotient $K$ is characteristic and its odd coordinate $b$ changes by $b\mapsto\pm b+r$ under group isomorphisms. Thus precisely the unordered pair $\{i,j\}$ remains. For each family the count is
+\[
+ \sum_{i=0}^{\lfloor(n-1)/2\rfloor}(n-2i)=\lfloor(n+1)^2/4\rfloor .
+\]
+\section{The automorphism groups at negative trace}\label{sec:auto}
+Orient odd edges to have $\nu=1$. In both families their labels are
+\begin{equation}\label{eq:odd}
+ \{z^w t:w\in I_0\},\qquad
+ \{a z^w t:w\in I_1\},\qquad |I_0|=i+2,\quad |I_1|=j+2 ,
+\end{equation}
+where $I_0,I_1$ are intervals of consecutive integers, without repetitions. In family $A$ this is \eqref{eq:rows}. For $B$ the two rows upstairs are paired by \eqref{eq:pair}; one row remains with step $u=z^{-1}$. The two odd rows are separated by $b=0,1$, and their distinct central exponents distinguish the edges within each. Reorientation has already fixed height one.
+\par In family $B$ the even labels up to inversion are the single $u$ of height zero and the $v+ru$ of height two, distinguished by their distinct central exponents. None is the identity. This proves strong essentiality in family $B$ without imposing it at the outset.
+We give the marked reconstruction for $B$. At either end let $s_*=t$ or $at$ and $v_*=s_*^2$. Identify adjacent level representatives with $1,s_*$. The vectors directed from the first to the second, using that $(z^ws_*)^{-1}=z^ws_*^{-1}$, are
+\[
+ \{-wu,\ -wu-v_*:w\in I_b\},\qquad b=0,\ 1\text{ respectively}.
+\]
+The marking on the first layer is the endpoint $P$ or $Q$ from \eqref{eq:indices}; the other follows by reflection. The two directed ends and these vectors specify \eqref{eq:list} by the difference argument of Lemma~\ref{lem:recon}, using the $u$ direction even at distance one. In the universal cover, layers are cosets of $H$ and consecutive layers specify a single band. Within it the lifted simplices are determined by vertex sets as in that lemma. This includes a row of length one. As in the incidence check in Section~\ref{sec:band}, the lower triangle and the opposite end square supply the two occurrences of the same pair, with no interior square. The same holds within a horizontal layer by the nonrepeating sequence of markings. Thus a group map preserving the odd rows, endpoint markings and horizontal segment, possibly exchanging the ends, gives a combinatorial map and determines it uniquely.
+Every group automorphism is of the form
+\begin{equation}\label{eq:aut}
+ t\mapsto a^r z^d t^\eta,\qquad a\mapsto a^\lambda z^e,\qquad
+ z\mapsto z^{\lambda\eta},\qquad \lambda,\eta\in\{\pm1\}.
+\end{equation}
+Indeed the characteristic height kernel and the centre of the even subgroup imply all but the exponent of $z$, which is forced by $tat^{-1}$ in \eqref{eq:neg}. Conversely the substitutions preserve the relations and are invertible on the kernel and quotient. After reorienting odd images to positive height, the coordinates $(b,w)$ of $a^bz^wt$ become
+\[
+ b'=r+\lambda b,\qquad w'=\lambda\eta w+d+eb+\mathbf1_{\{\eta=-1\}}n b' .
+\]
+Preserving the two rows forces $r=(1-\lambda)/2$ and requires $i=j$ when $\lambda=-1$. For each allowable pair of signs there are unique $d,e$ matching the two intervals, first at $b=0$ and then at $b=1$. For $A$ this suffices by Lemma~\ref{lem:recon}. For $B$ an even vector $v+wu$ after reorientation becomes $v+(\lambda w+nr)u$. This preserves the interval $i\le w\le n-j$ and exchanges its ends exactly when $\lambda=-1$. Hence the reconstruction above applies. Each admissible group map has a unique simplicial realisation, since a lift fixing the chosen base vertex determines every vertex by equivariance and the lifted simplices are determined by their vertex sets. Sign pairs multiply componentwise. In the kernel the matching intervals force $r=d=e=0$, so that this unique realisation is the identity. This completes Theorem~\ref{th:negative}.
+\section{Distances between minima}\label{sec:moves}
+\subsection{Surviving edges}\label{sec:survive}
+At each step choose a homeomorphism between the two subdivisions of the abstract ball relative to its boundary. It descends through the boundary pairings and fixes the base vertex. Compose these maps, including any combinatorial identifications between successive representatives. With the endpoint markings this gives a single based group isomorphism for all edges surviving the entire path, up to inversion of individual edge labels.
+\par Each move preserves the single vertex. A $2$--$3$ move adds one edge and a $3$--$2$ move deletes one. Along a path of $2q$ moves between minima there are exactly $q$ deletions, so at most $q$ original edges disappear. An edge deleted and later reintroduced with the same label has already cost a deletion. This argument allows self-pairings and repeated labels along the path.
+\par An octahedron move replaces one edge and can be carried out by an up move and a down move. Indeed apply the up move to two consecutive sectors to insert the chosen diagonal, then remove the old diagonal whose three remaining incident tetrahedra are distinct.
+For $M_n^+$ the surviving nonzero projections give a partial matching of the three directions, extendible to a permutation. For $M_n^-$ the classes $Z,U,V$ cannot be interchanged, and the two odd rows give a partial matching by \eqref{eq:aut}. Extending a partial matching to a permutation can only increase the upper bound on the number preserved. The sum of the coordinatewise minima is maximised by matching in sorted order, since for $x\le y,\ r\le s$ one has
+\[
+ |x-r|+|y-s|\le |x-s|+|y-r|.
+\]
+Thus within each family $q$ is bounded below by half the sorted $\ell^1$ difference of its parameters. A path of excess at most one alternates up and down moves between minima. Each such pair can change the parameters by at most a unit transfer. In particular neither a pair nor an octahedron move crosses from $A$ to $B$, since at least two old $U$ or $V$ edges must disappear.
+\subsection{Moves in a band}
+Suppose first that $k\ge2$ in \eqref{eq:rows}. In \eqref{eq:list} the four sectors at $P_0$ are the two lower triangle tetrahedra, the lower end square and the square centred at $P_1$. For the lift with endpoints $(0,0),(1,0)$ the equator in cyclic order is
+\[
+ (0,-u),\quad (0,-W),\quad (0,-W+u),\quad(1,u).
+\]
+The two choices insert the horizontal slope $W-2u$ or the upward vector $W+u$. In the former case a unit passes from $k$ to the horizontal count. In the latter the other row extends by one. Exchanging rows gives the same operations at the other lower corner. Reverse moves realise all transfers in the opposite direction. Thus for $A$ every transfer in Theorem~\ref{th:graph} occurs. For positive trace any of the three directions can be made horizontal, giving the same conclusion.
+For $B$ take $k=i+1\ge2$ at the $X$ end. The mate $Q_k$ under \eqref{eq:pair} meets the two upper triangle tetrahedra, the upper end square and the square centred at $Q_{k-1}$. Its four tetrahedra are disjoint as a list from those at $P_0$, including when $k=2$. Hence the quotient star has four distinct tetrahedra. The horizontal choice and its mate insert a $V$ edge downstairs, decreasing $i$ by one. The $Y$ end similarly decreases $j$. Reverse moves give the increases.
+\begin{lem}\label{lem:noXY}
+In family $B$ no octahedron move or up-down pair between minima replaces an $X$ edge by a $Y$ edge, or conversely.
+\end{lem}
+\begin{proof}
+Around an $X$ edge every lifted tetrahedron has its vertices in the same left coset of $\langle(0,1)\rangle$ in $K$ as that edge. This follows from the common odd value in a tetrahedron and $b=0$ for even edges. An octahedron diagonal therefore cannot be $Y$.
+If a down move removes the edge just inserted, the pair cancels. Otherwise the removed edge must occur on the common face of the up move. Indeed an edge meeting its two tetrahedra only in exterior positions gains degree from each occurrence and already had degree at least three. A completely untouched edge permitting the down move would have permitted it at the minimum. Thus if the deleted edge was $X$, both tetrahedra of the up move lie in the same coset just described. This excludes insertion of $Y$, even if the common face has repeated edges. Both old odd rows retain an edge, so they continue to specify the same normalisation. Interchanging $X,Y$ gives the other direction.
+\end{proof}
+For the first two rows in Theorem~\ref{th:graph}, transfer a unit each time from a surplus coordinate to a deficit coordinate after optimal matching. This attains the lower bound, even for $d_\infty$ after doubling the number of steps. For $B$ each allowed step changes a single odd count by one. The sorted pairs can be connected through their coordinatewise minimum without leaving the parameter region. This attains the $\ell^1$ lower bound in the two odd coordinates at excess one.
+\par\smallskip\noindent\emph{Diameters.} In the order of Theorem~\ref{th:graph} the diameters in octahedron moves are $\lfloor2(n-1)/3\rfloor,n-1,n-1$. For triples of equal sum, half the $\ell^1$ difference is the largest absolute coordinate difference, since the positive differences and the negative differences balance and one side has at most one nonzero term.
+\par In the positive case put $s=n+2$ and order the parts $a\le b\le c$. The three coordinate ranges have widths
+\[
+ \lfloor s/3\rfloor-1,\qquad \lfloor(s-1)/2\rfloor-1,\qquad
+ s-2-\lceil s/3\rceil .
+\]
+Indeed $a,b\ge1$, $3a\le s$, $2b\le s-1$ and $\lceil s/3\rceil\le c\le s-2$. The extreme values occur among $(1,1,n)$, a balanced partition and the partition with first part one and the other two as equal as possible. The third width dominates the first two and equals $\lfloor2(n-1)/3\rfloor$. The first two of these partitions attain this distance.
+\par In $A$ the coordinate $h$ can run from $0$ to $n-1$, and no coordinate varies more. In $B$, writing $x=i-i'$ and $y=j-j'$, we have $|x|+|y|=\max\{|x+y|,|x-y|\}$. Both $i+j$ and $j-i$ lie in $[0,n-1]$, and $(0,0),(0,n-1)$ attain the bound. For distances at excess at most one, each of the three diameters doubles.
+\subsection{Crossing between the two families}
+Start in $B$ at $h=0$. The two ends meet at $T_i=T_{n-j-1}$. Write
+\[
+ V_0=v+(i+1)u,\qquad V_1=v+iu .
+\]
+Each of the two interface faces has edges $Z,V_0,V_1$. At each end two distinct triangle tetrahedra meet these faces, four tetrahedra in all. In the quotient one end square contributes the extra horizontal edge $V_1$ on the $X$ side and one contributes $V_0$ on the $Y$ side. Indeed the upper end square of the $X$ band has slope $W-D_Xu=-V_1$, and the lower end square of the $Y$ band has slope $W-u=-V_0$, by the local choices of $W$ in Section~\ref{sec:involution}. Every interior square has both horizontal edges of type $Z$. Thus each $V_l$ has degree five, including when an end has $k=1$.
+Perform a $2$--$3$ move on each interface face. The pairs of tetrahedra are disjoint. Each new edge is $U$. Indeed the interface vertices have $\nu$-heights spanning two, and each apex has height differing by one from all three vertices. The apices therefore have the same height, while their $b$ coordinates differ by one because the sides are $X,Y$. Each move produces three tetrahedra containing one old face edge each, with all other edges odd or the new diagonal. Both $V$ edges now have degree three. Their stars consist of six distinct tetrahedra, each star comprising one tetrahedron from each up move and its old end square. A $3$--$2$ move on either leaves the other star available. Removing both gives family $A$ with the same odd multiplicities. Since at least two old edges must disappear, four moves are optimal. This proves Theorem~\ref{th:graph}.
+\begin{ex}\label{ex:n3}
+For $n=1$ there is a single positive minimum and one negative minimum of each type, the latter at distance four. For $n=3$ each negative family has four members, as in Figure~\ref{fig:moves}. The pair $(0,2),(1,1)$ differs by a single odd transfer. The octahedron distances are $d_{\mathrm{oct}}=1$ in $A$ and $d_{\mathrm{oct}}=2$ in $B$. The corresponding Pachner distances are $d_\infty=d_1=2$ and $d_\infty=d_1=4$, respectively. Indeed any two-move path has excess one.
+\end{ex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.04cm]
+\node[ink]at(1.4,-1.13){$A$};
+\node[ink]at(7.2,-1.13){$B$};
+\draw[pine,very thick](0,0)--(1.6,0)--(3.2,.85)--(3.2,-.85)--(1.6,0);
+\draw[pine,very thick](8.6,0)--(7,0)--(5.4,.85) (7,0)--(5.4,-.85);
+\draw[ember,densely dashed,thick](3.2,.85)--(5.4,.85) (3.2,-.85)--(5.4,-.85);
+\foreach \x in {0,8.6}{\fill[pine](\x,0)circle(2pt);\node[above]at(\x,0){$(0,0)$};}
+\foreach \x in {1.6,7}{\fill[pine](\x,0)circle(2pt);\node[above]at(\x,0){$(0,1)$};}
+\foreach \x in {3.2,5.4}{
+\fill[pine](\x,.85)circle(2pt);\fill[pine](\x,-.85)circle(2pt);
+\node[above]at(\x,.85){$(0,2)$};\node[below]at(\x,-.85){$(1,1)$};}
+\draw[pine,very thick] (.55,-1.78)--(1.18,-1.78) node[right,ink,font=\footnotesize]{2 Pachner moves};
+\draw[ember,densely dashed,thick] (4.95,-1.78)--(5.58,-1.78) node[right,ink,font=\footnotesize]{4 Pachner moves};
+\end{tikzpicture}
+\caption{Example~\ref{ex:n3}. Each solid edge represents one octahedron move, realised by two Pachner moves. Each dashed edge represents a path of four Pachner moves at excess two.}\label{fig:moves}
+\end{figure}
+\subsection{Further bounds without an excess restriction}
+For a path starting in family $B$, picture the lower row of Figure~\ref{fig:rowsinterval}. With the ends labelled, moving one unit from $i$ to $h$ shortens the $X$ row by one and extends the index interval $[i,n-j]$ by one integer on the left. A transfer from $j$ to $h$ does the same on the right. For a general path we cannot follow the parameters step by step, since an intermediate triangulation need not be minimal. We can still ask which of the original edges survive.
+\par The odd row sizes bound the number of old edges that must disappear. The full height-two labels restrict where survivors can lie. Both restrictions apply to the same endpoint isomorphism. In what follows $P,Q$ count decreases and increases of row sizes. The end markings denoted by those letters in Section~\ref{sec:twist} have already been replaced by their indices.
+\par Write $q_{BA}=d_\infty/2$ from $B(i,j,h)$ to $A(i',j',h')$, and similarly $q_{BB}$ for endpoints both in $B$. For sorted pairs put $x_+=\max(x,0)$ and
+\[
+ P=(i-i')_++(j-j')_+,\qquad Q=(i'-i)_++(j'-j)_+ .
+\]
+Thus $P$ measures the decrease in the two odd row sizes and $Q$ their increase, counted separately. We have $h'=h+P-Q$.
+\begin{prop}\label{pr:unrestricted}
+The unrestricted distances satisfy
+\begin{align*}
+ 2+\max\{h,h',h+i-i',h+j-j'\}
+ &\le q_{BA}\le 2+h+\max\{h',i-i',j-j'\},\\
+ P+\min\{Q,h+2\}
+ &\le q_{BB}\le P+Q .
+\end{align*}
+The bounds for $q_{BA}$ agree if $h=0$ or $h'=0$. Within $B$, if $Q\le h+2$ then $d_\infty=d_1=2(P+Q)$.
+\end{prop}
+\begin{proof}
+In either comparison at least $P$ old odd edges must disappear. Indeed the row sizes are $i+2,j+2$ and $i'+2,j'+2$. The map $b\mapsto r+\lambda b$ from \eqref{eq:aut} gives a partial matching of rows with survivors. Even if a row disappears, extending the matching to a permutation and matching in sorted order gives an upper bound on survivors by Section~\ref{sec:survive}. This leaves at least the two positive-part losses defining $P$.
+\par\smallskip\noindent\emph{From $B$ to $A$.} All $h+2$ old $V$ edges must also disappear. Since $h+2+P=2+\max\{h,h',h+i-i',h+j-j'\}$, this gives the first lower bound. Put $R=\max\{h',i-i',j-j'\}$. Choose $c+d=n-1$ with
+\[
+ i\le c\le i'+R,\qquad j\le d\le j'+R .
+\]
+Both intervals are nonempty. The lower endpoints sum to $n-1-h$ and the upper endpoints to $n-1-h'+2R\ge n-1$. Move in $B$ to $(c,d,0)$ in $h$ octahedron moves, cross in four Pachner moves, then use at most $R$ octahedron moves in $A$. Indeed for triples of the same sum half the $\ell^1$ difference is the largest absolute coordinate difference, here at most $R$. Sorting can only improve the bound.
+\par\smallskip\noindent\emph{Within $B$.} Retain the full labels of the height-two edges, whose projections to $K$ are all $V$. By \eqref{eq:B} and the construction preceding it, their integer index sets are
+\[
+ I=[i,n-j]\cap\Z,\qquad J=[i',n-j']\cap\Z .
+\]
+Each $w\in I$ labels a different original edge $v+wu=t^2z^{-w}$. In particular $|I|=h+2$. Apply the single endpoint isomorphism to all survivors. We use the full group action \eqref{eq:aut}, without requiring the isomorphism to preserve either triangulation. From \eqref{eq:neg},
+\[
+ t^\eta a t^{-\eta}=a^{-1}z^{-n\eta},\qquad
+ (a^rz^dt^\eta)^2=z^{-nr\eta}t^{2\eta}.
+\]
+Thus $t^2z^{-w}$ maps to $t^{2\eta}z^{-\eta(nr+\lambda w)}$. Since $t^2$ commutes with $z$, reorienting to positive height gives index $\lambda w+nr$. At most $|(\lambda I+nr)\cap J|$ of the original height-two edges survive.
+\par We show that the direct position maximises this intersection over both signs and all $r\in\Z$. In the direct position the loss is
+\[
+ |I|-|I\cap J|=\min\{h+2,Q\},
+\]
+by trimming the two ends and capping the loss at the size of $I$. For the reflection $n-I=[j,n-i]\cap\Z$, the trimming sum becomes $(i'-j)_++(j'-i)_+\ge Q$, since $(j'-x)_+-(i'-x)_+$ is nonincreasing in $x$ and $i\le j$. Every other map sends $[0,n]$ to an interval meeting $[0,n]$ in at most one endpoint. If an index survives in this case, each of $I,J$ must contain an endpoint of $[0,n]$. By sorting this forces $i=i'=0$, so the direct position already retains at least the index zero.
+\par The lost odd edges and the lost height-two edges are disjoint sets of original edges. Each deletion removes only one edge. Adding the losses gives $q_{BB}\ge P+\min\{h+2,Q\}$, unchanged on reversal since it equals $Q+\min\{h'+2,P\}$. Theorem~\ref{th:graph} gives $d_\infty\le d_1=2(P+Q)$, proving the claim. Equivalently, $h+2-Q=\min(n-j,n-j')-\max(i,i')+1$ is nonnegative exactly when the intervals intersect or are adjacent.
+\end{proof}
+\subsection{An oriented count of faces}
+When two index intervals are disjoint, counting their common labels cannot distinguish a narrow gap from a wide one. We shall use the triangles at the ends of a band to detect a gap even when no height-two label survives. The key restriction comes from assuming that the path uses up its entire allowance of deletions on the old edges.
+\par
+Compare the two parameter triples by their signed overlap
+\[
+ \tau=h+2-Q=\min(n-j,n-j')-\max(i,i')+1 .
+\]
+Use the same formula for a target in $A$, where $J$ is just an interval of parameters. When $\tau>0$ it counts the common integers. When $\tau\le0$ there are $-\tau$ missing integers between the intervals.
+\begin{prop}\label{pr:intervals}
+For sorted parameters as above,
+\begin{align*}
+ 2+h+P &\le q_{BA}\le 2+h+P+(\tau-2)_+,\\
+ P+Q-(-\tau-1)_+ &\le q_{BB}\le P+Q .
+\end{align*}
+Thus $q_{BA}=2+h+P$ for $\tau\le2$, and $q_{BB}=P+Q$ for $\tau\ge-1$.
+\end{prop}
+\begin{proof}
+For the first line the lower bound is that of Proposition~\ref{pr:unrestricted}. Subtract it from the upper bound there. With $\alpha=i-i'$ and $\beta=j-j'$ the difference is
+\[
+ \max\{h-Q,\alpha-P,\beta-P\}=(h-Q)_+ .
+\]
+Indeed $\alpha,\beta\le P$. If $h<Q$, then $P\ge Q-h>0$ since $h'\ge0$. Both $P$ and $Q$ are positive, so $\alpha,\beta$ have opposite signs and the positive one equals $P$.
+\par For the second line only $\tau<0$ needs proof. We show that equality in the old lower bound $q_{BB}\ge P+h+2$ is impossible.
+\par\smallskip\noindent\emph{Labels along a path attaining the old bound.}
+Suppose there were such a path. Use the maps of Section~\ref{sec:survive} to transport every triangulation to the final based manifold. Give it an orientation and use the transported orientation throughout. All $h+2$ old $V$ edges and at least $P$ old odd edges must disappear. These account for every deletion. In particular the old $Z$ edge persists, every inserted edge survives to the end, and every edge at every step has a label from one of the two endpoints. All these labels are nonidentity by Section~\ref{sec:auto}.
+\par Exactly $\min(i+2,i'+2)+\min(j+2,j'+2)$ old odd edges survive. A single matched pair of rows can supply at most $\min(j+2,j'+2)$ of them. Thus both rows have survivors and $b\mapsto r+\lambda b$ permutes $\{0,1\}$. The old $V$ indices in final coordinates form $I^*=I$ or $I^*=n-I$. In the reflected case the trimming sum is at least $Q$ by Proposition~\ref{pr:unrestricted}. Hence in either case at least one integer separates $I^*$ from $J$. Up to inversion the only even labels are $u$ and $v+wu$ with $w\in I^*\cup J$. Odd labels have height $\pm1$ and row $X$ or $Y$.
+\par\smallskip\noindent\emph{Triangles in the lattice.}
+Develop each abstract simplex by lifting it to the universal cover. For vertices $g_i,g_j$ the directed edge reads $g_i^{-1}g_j$, unchanged by common left translation. Distinct corners develop to distinct points because all edge labels are nonidentity. Vertices of one height parity lie in a single left coset of $H=\langle u,v\rangle\cong\Z^2$. Call a simplex horizontal if it has just one parity, and mixed otherwise. At one height there are at most two vertices, differing by $\pm u$. Heights of the same parity differ by at most two. Thus a horizontal triangle has one $Z$ edge and two consecutive $V$ indices. A horizontal tetrahedron has two vertices at each height, so its four cross edges have indices $w-1,w,w,w+1$. In each simplex these indices all lie in one interval.
+\par Give an oriented horizontal triangle with indices in $I^*$ the value $\det_{(u,v)}(e_1,e_2)$ for two successive edge vectors in boundary order. Give every other triangle value zero. Since the three vectors sum to zero, the value is independent of the starting corner and changes sign under reversal. On a selected triangle it is $\pm1$. On the oriented boundary of a horizontal tetrahedron the sum vanishes. Either every term is zero or all four terms are signed double areas in the same affine lattice, whose alternating sum is zero by bilinearity.
+\par\smallskip\noindent\emph{Invariance.}
+All odd edges of a mixed tetrahedron have the same row. Indeed $b(gg')=b(g)+(-1)^{\nu(g)}b(g')$, every even edge has $b=0$, and inversion preserves $b$ on odd edges. Changing either endpoint within its parity class therefore preserves the row. Sum the face values on the oriented boundaries of all mixed tetrahedra of row $X$, counting occurrences.
+\par In a move the two subdivisions of the abstract bipyramid develop consistently. Lift the common boundary map and extend over the two balls, which are simply connected. Between them the subdivisions contain every edge of the complete graph on the five corners. The five developed points are distinct and cannot all have one parity, since at most two are available at each of at most two heights of a given parity. The same row argument on the complete graph puts all odd edges in one row. If it is $Y$, neither subdivision contributes. If it is $X$, include the horizontal tetrahedra as well, at zero cost. Internal faces now cancel and both sums equal the value on the common oriented boundary. This calculation on occurrences is unchanged by any outside face identifications. Relabellings preserve the sum by transport of the marking and orientation.
+\par\smallskip\noindent\emph{Endpoint values.}
+Initially the mixed tetrahedra of final row $X$ form one of the two original twisted bands, by Section~\ref{sec:twist}. After cancellation of its internal faces the boundary consists of the two triangles of its marked torus. By \eqref{eq:indices} their sides are $u,v+mu,v+(m+1)u$ up to sign in the original basis, for $m=i$ or $n-j-1$. Both triangles are selected. They cut a fundamental parallelogram along its diagonal and have the same induced orientation on the torus. The single endpoint isomorphism acts on $H$ by one unimodular map, so their determinants still have the same sign. The sum is $\pm2$. At the target no index in $I^*$ occurs and the sum is zero. This contradicts invariance. Thus $q_{BB}\ge P+h+3=P+Q+\tau+1$ for $\tau<0$, as required.
+\end{proof}
+At $n=5$ the pair $B(0,3,1),A(1,2,1)$ has $P=Q=1$ and $\tau=2$, giving $d_\infty=8$ even though $h=h'=1$.
+\par Within $B$ compare $(0,n-1,0)$ with $((n-1)/2,(n-1)/2,0)$. The first two summands below count losses of old odd and height-two edges. The extra unit in the second row comes from the oriented count.
+\[
+\begin{array}{cccccc}
+\toprule
+n&I&J&\text{minimum deletions}&d_1&d_\infty\\
+\midrule
+5&[0,1]&[2,3]&2+2&8&8\\
+7&[0,1]&[3,4]&3+2+1&12&12\\
+\bottomrule
+\end{array}
+\]
+At $n=5$ the intervals are adjacent. At $n=7$ one integer is missing, so the face count rules out a ten-move shortcut. At $n=9$ two integers are missing and the bounds give $14\le d_\infty\le16$. Whether fourteen moves suffice remains open. More generally these criteria need not settle $q_{BB}$ when $\tau<-1$ or $q_{BA}$ when $\tau>2$.
+\par\medskip
+\noindent\small\textit{Reference convention.} Locators for entries with arXiv links refer to the linked versions. The cited versions of Papers I and II accompany this article in the English series.
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\raggedright
+\bibitem{I} \emph{Anisov's Conjecture and the Complexity of Torus Bundles and Semi-Bundles}, Paper I of this series, research manuscript, v1.7 (30 December 2026).
+\bibitem{II} \emph{Classification and Enumeration of Minimal Triangulations of Closed Sol 3-Manifolds}, Paper II of this series, research manuscript, v1.6 (30 December 2026).
+\bibitem{Bu} B. A. Burton, Simplification paths in the Pachner graphs of closed orientable 3-manifold triangulations, preprint (2011). \arx{1110.6080v1}.
+\bibitem{H} A. Hatcher, \emph{Notes on Basic 3-Manifold Topology}, \href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{online notes}, \S1.2.
+\bibitem{HRST} C. D. Hodgson, J. H. Rubinstein, H. Segerman and S. Tillmann, Triangulations of 3-manifolds with essential edges, \emph{Ann. Fac. Sci. Toulouse Math.} (6) \textbf{24} (2015), 1103--1145. \doi{10.5802/afst.1477}. \arx{1412.0401v2}.
+\bibitem{JRT} W. Jaco, J. H. Rubinstein and S. Tillmann, Coverings and minimal triangulations of 3-manifolds, \emph{Algebr. Geom. Topol.} \textbf{11} (2011), 1257--1265. \doi{10.2140/agt.2011.11.1257}. \arx{0903.0112v1}.
+\bibitem{MP9} B. Martelli and C. Petronio, Three-manifolds having complexity at most 9, \emph{Experiment. Math.} \textbf{10} (2001), 207--236. \doi{10.1080/10586458.2001.10504444}. Preprint under the title \emph{3-Manifolds with complexity at most 9}, \arx{math/0005104v2}.
+\bibitem{MP} B. Martelli and C. Petronio, Complexity of geometric three-manifolds, \emph{Geom. Dedicata} \textbf{108} (2004), 15--69. \doi{10.1007/s10711-004-3181-x}. \arx{math/0303249v1}.
+\bibitem{Seg} H. Segerman, Connectivity of triangulations without degree one edges under $2$--$3$ and $3$--$2$ moves, \emph{Proc. Amer. Math. Soc.} \textbf{145} (2017), 5391--5404. \doi{10.1090/proc/13485}. \arx{1605.09099v2}.
+\end{thebibliography}
+\end{document}
