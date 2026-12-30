@@ -58,8 +58,7 @@ Sections 1–5 develop the counting and length arguments independently of the ex
 
 **Independent verification.** Six internal AI-assisted reviews led to revisions, followed by a separate AI readability review. No complete external expert review or completed journal peer review has been documented. Full independent third-party verification is pending. The internal reviews examined proofs and cross-paper dependencies. The final readability pass examined the explanations and diagrams. Finite calculations cover only the cases tested.
 
-I welcome reports of gaps, counterexamples and independent checks. Please identify the paper, version, page and statement so that the argument can be traced precisely.
-
+I welcome reports of gaps, counterexamples and independent checks.
 ## Reproducing and citing the manuscripts
 
 Each directory contains a standalone XeLaTeX source, its PDF and a paper-specific README. Figures and references are included in the source. Run XeLaTeX from the paper directory until cross-references stabilize. The individual READMEs give the command and citation.
