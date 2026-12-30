@@ -1,6 +1,5 @@
 # Classification and Enumeration of Minimal Triangulations of Closed Sol 3-Manifolds
 
-**Jingxing NI** · The Chinese University of Hong Kong  
 Paper II of IV · v1.6 · 30 December 2026 · Research preprint
 
 This is the second of four papers in the series Triangulations of Torus Bundles and Semi-Bundles.
