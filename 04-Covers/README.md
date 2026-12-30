@@ -1,6 +1,5 @@
 # Finite Covers and Commensurability of Closed Sol 3-Manifolds
 
-**Jingxing NI** · The Chinese University of Hong Kong  
 Paper IV of IV · v1.6 · 30 December 2026 · Research preprint
 
 This is the fourth and final paper in the series Triangulations of Torus Bundles and Semi-Bundles.
