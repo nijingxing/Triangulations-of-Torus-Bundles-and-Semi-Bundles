@@ -1,6 +1,6 @@
 # Triangulations of Torus Bundles and Semi-Bundles
 
-**Jingxing NI** · The Chinese University of Hong Kong  
+**Ni Jingxing** · The Chinese University of Hong Kong  
 Four research preprints · 30 December 2026
 
 Four preprints on Anisov’s conjecture, minimal triangulations and finite covers. OpenAI Codex developed much of the proofs and text. Lean 4 preparation only. Six internal AI reviews and an AI readability review completed. Full independent third-party verification pending.
