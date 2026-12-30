@@ -1,6 +1,5 @@
 # Minimal Triangulations and Pachner Graphs of Nil Torus Bundles
 
-**Jingxing NI** · The Chinese University of Hong Kong  
 Paper III of IV · v1.6 · 30 December 2026 · Research preprint
 
 This is the third of four papers in the series Triangulations of Torus Bundles and Semi-Bundles.
